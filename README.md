@@ -2,6 +2,15 @@
 
 Review one QA story in one GitHub issue. The bot posts the current gate, candidate commit and a private review link. An enrolled reviewer can ask for corrections in the thread. A fresh approval comment starts the approval check. The supervised QA host verifies the signed decision and executes the exact phase.
 
+## Start here
+
+| Your goal | First step | What you should see |
+| --- | --- | --- |
+| Understand a gate | Run the correction demo below. A **gate** is a checkpoint where a human reviews the exact work proposed for one phase. | A correction, a new revision and an accepted receipt for foundation. |
+| Reuse an agent | Pick a role from the [agent catalog and case-design walkthrough](docs/reuse-agents.md). | A test plan you can validate against your own acceptance criteria. |
+| Connect a team | Follow the deployment steps below and the [host contract](docs/deployment.md). A **receipt** identifies the exact approval packet and its recorded execution. | One configured issue shows the first gate, candidate commit and private review link. |
+| Contribute a change | Read the [documentation and review requirements](CONTRIBUTING.md). | A reproducible example and review evidence accompany the change. |
+
 ## Try a correction in five minutes
 
 Install Git and Node.js 24.12+ in the 24.x series. The demo and tests use Node built-ins and run offline after checkout.

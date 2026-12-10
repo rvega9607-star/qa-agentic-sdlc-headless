@@ -1,5 +1,7 @@
 # Deployment contract
 
+Use this guide after the [local demo and GitHub App setup](../README.md). You will need an open story issue, its numeric reviewer IDs, a protected QA host, private storage and a signing service. For a concrete agent input and handoff, work through the [case designer example](reuse-agents.md).
+
 The controller owns the issue conversation. The project host owns the authoritative draft store, execution identity, worker transport, approval service and release evidence. GitHub comments request work. They never become a cryptographic signature.
 
 ## Supply trusted host options
@@ -37,6 +39,8 @@ The manifest stream, envelope project, phase and previous receipt must match the
 For a correction, read the reviewer's original issue comment, change the draft/manifest, issue a fresh nonce and list each handled comment's numeric ID in `addressed`. Explain what changed in the summary. A custom adapter receives issue, phase, parent receipt, revision and feedback IDs in `propose(context)`. For the file adapter, the producer can consume the issue thread and its bot acknowledgements. A blocking agent finding goes into `findings`; publish a fresh packet after resolving it. Emptying findings on the old packet keeps the gate paused.
 
 ## Signing and dispatch
+
+To verify the first proposal, start the service with the example configuration adapted to your host. The issue should receive **foundation · r1** with the approved candidate SHA and a private review link. The first approval comment should leave the gate waiting until the required signing decision exists. After execution the bot posts a receipt and the next phase. If the issue stays quiet, use the troubleshooting table below.
 
 For a solo project, the authenticated owner reviews the exact core packet in the private portal and signs `approvalBytes(envelope)` with the owner's Ed25519 key. Store the 64 raw signature bytes as `<controlDirectory>/signatures/<receipt>.sig`. The receipt is the SHA-256 digest of those bytes **before signing**, i.e. of `approvalBytes(envelope)`. The controller reads the signature and the core checks it. The signing key belongs to the owner, outside the bot.
 

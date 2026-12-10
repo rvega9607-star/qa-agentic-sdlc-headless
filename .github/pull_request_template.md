@@ -30,6 +30,8 @@
 
 <!-- Give the commands, scenarios and environment needed to repeat the verification. -->
 
+<!-- For documentation or agent changes, name the affected guides. Identify the example and inputs a new QA can reuse, the expected output, the observed result, and a correction or recovery path. If instructions are unaffected, explain why. See CONTRIBUTING.md. -->
+
 ## Agent contribution
 
 - [ ] `agent-authored`
