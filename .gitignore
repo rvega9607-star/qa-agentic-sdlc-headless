@@ -1,0 +1,8 @@
+node_modules/
+.qa-private/
+.env*
+*.sqlite*
+*.pem
+*.sig
+project.local.mjs
+config.local.json

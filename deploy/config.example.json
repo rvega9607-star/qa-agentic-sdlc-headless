@@ -1,0 +1,21 @@
+{
+  "repo": "YOUR-ORG/YOUR-PROJECT",
+  "repositoryId": 123,
+  "appId": 456,
+  "installationId": 789,
+  "privateKeyFile": "/etc/qa/app.pem",
+  "stateDirectory": "/var/lib/qa-headless",
+  "projectModule": "/opt/qa-headless/deploy/project.mjs",
+  "hostModule": "/etc/qa/project-host.mjs",
+  "controlDirectory": "/srv/qa-control",
+  "reviewOrigin": "https://qa-review.example.org",
+  "issues": {
+    "17": {
+      "project": "demo",
+      "stream": "demo/DRAFT-17",
+      "reviewers": [
+        123456
+      ]
+    }
+  }
+}
