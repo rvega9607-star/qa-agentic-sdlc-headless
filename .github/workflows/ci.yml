@@ -1,0 +1,65 @@
+name: Headless QA
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    name: QA core policy tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.13.1'
+          package-manager-cache: false
+      - name: Headless integration contracts
+        id: headless
+        run: node --test --test-reporter=tap tests/*.test.mjs | tee headless.tap
+        shell: bash
+      - name: Verify pinned broker and release policy
+        id: core
+        run: npm --prefix core run test:policy
+      - name: Rehearse a requested correction and signed approval
+        id: demo
+        run: npm run --silent demo
+      - name: Check formatting
+        id: format
+        run: |
+          npm ci --prefix core/quality --ignore-scripts --no-audit --no-fund
+          node core/quality/node_modules/prettier/bin/prettier.cjs --config core/quality/prettier.json --check 'src/*.mjs' 'examples/*.mjs' 'tests/*.mjs' 'deploy/*.mjs'
+      - name: Write run and failure report
+        if: always()
+        shell: bash
+        env:
+          HEADLESS: ${{ steps.headless.outcome }}
+          CORE: ${{ steps.core.outcome }}
+          DEMO: ${{ steps.demo.outcome }}
+          FORMAT: ${{ steps.format.outcome }}
+        run: |
+          {
+            echo '# Headless QA run'
+            echo "Commit: $GITHUB_SHA · Run: $GITHUB_RUN_ID · Attempt: $GITHUB_RUN_ATTEMPT"
+            echo
+            echo "| Check | Outcome |"
+            echo "| --- | --- |"
+            echo "| Headless integrations | $HEADLESS |"
+            echo "| Core broker and release policy | $CORE |"
+            echo "| Signed correction demo | $DEMO |"
+            echo "| Formatting | $FORMAT |"
+            echo
+            echo '### Failed headless cases'
+            grep '^not ok ' headless.tap || true
+            echo "[Job logs](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT)"
+          } > ci-report.md
+          cat ci-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Attach Markdown report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ci-report.md
+          if-no-files-found: error

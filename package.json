@@ -1,0 +1,13 @@
+{
+  "name": "qa-agentic-sdlc-headless",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "start": "node src/service.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/demo.mjs"
+  }
+}
